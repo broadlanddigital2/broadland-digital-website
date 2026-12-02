@@ -236,7 +236,7 @@ function transform(html, path) {
   h = h.replace(/<\/body>/i, `<script src="/_static/bd-menu.js?v=${MENU_V}" defer></script>\n</body>`);
   // Our form script, after the theme's scripts
   h = h.replace(/<\/body>/i, `<script src="/_static/bd-forms.js?v=${FORMS_V}" defer></script>\n</body>`);
-  h = h.replace(/<\/body>/i, SITE_SEARCH + '\n' + CRM_BOT + '\n</body>');
+  h = h.replace(/<\/body>/i, AD_CLICK + '\n' + SITE_SEARCH + '\n' + CRM_BOT + '\n</body>');
   h = fixSchema(h);
   return h;
 }
@@ -313,6 +313,9 @@ const SEARCH_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden
 const SITE_SEARCH = '<script src="https://crm.racecargraphics.uk/embed/site-search.js" data-key="cb26807045182484b558ce3a" defer></script>';
 // The CRM's chat assistant (Channels → Broadland Digital Site Assistant): its enquiries become Broadland Digital leads in
 // the CRM. It only remembers a visitor with "Analytics & marketing" consent (window.__crmBotTracking, set by bd-consent.js).
+// Keeps a Google Ads click ID for the visit without storing anything (window.__crmAdClick + same-site links), so the
+// forms (bd-forms.js), the bot and bookings send it to the CRM even without consent.
+const AD_CLICK = '<script src="https://crm.racecargraphics.uk/embed/ad-click.js"></script>';
 const CRM_BOT = '<script src="https://crm.racecargraphics.uk/rcg-enquiry-bot.js" data-bot-key="1fc0c248-2a70-4c51-9ed0-b43b1ba5a339" defer></script>';
 function headerActions() {
   return `<div class="bdh-actions"><a class="bdh-phone" href="tel:${menu.phone.replace(/\s/g, '')}" aria-label="Call ${esc(menu.phone)}">${PHONE_ICON}<span>${esc(menu.phone)}</span></a>`
