@@ -1,3 +1,11 @@
+// The page plus this visit's Google Ads click (window.__crmAdClick from crm.racecargraphics.uk/embed/ad-click.js).
+function withAdClick(href) {
+  try {
+    var u = new URL(href), m = window.__crmAdClick;
+    if (typeof m === 'string') new URLSearchParams(m).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+    return u.toString();
+  } catch (e) { return href; }
+}
 // Broadland Digital forms → /api/forms → a lead in the CRM (and a copy to Boxly; see worker/forms.js).
 //   .bdf-form           the footer's enquiry form (labels, an error under each field, a summary, a thank-you panel)
 //   form[data-bd-form]  the theme's own forms on pages (quote, guide, product enquiry), Contact Form 7 markup kept
@@ -67,7 +75,7 @@
         return;
       }
       summary.textContent = '';
-      var data = { form: form.getAttribute('data-bd-form') || 'contact', page_url: location.href, page_title: document.title };
+      var data = { form: form.getAttribute('data-bd-form') || 'contact', page_url: withAdClick(location.href), page_title: document.title };
       new FormData(form).forEach(function (v, k) { data[k] = String(v); });
       if (form.dataset.product) data.product = form.dataset.product;
       btn.disabled = true; form.classList.add('sending'); label.textContent = 'Sending…';
@@ -117,7 +125,7 @@
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = { form: form.getAttribute('data-bd-form'), page_url: location.href, page_title: document.title };
+      var data = { form: form.getAttribute('data-bd-form'), page_url: withAdClick(location.href), page_title: document.title };
       var bad = [];
       form.querySelectorAll('input, textarea, select').forEach(function (el) {
         if (!el.name || el.type === 'submit' || el.type === 'hidden') return;
